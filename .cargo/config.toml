@@ -1,0 +1,10 @@
+[env]
+# whisper-rs-sys builds whisper.cpp through the `cmake` crate. On MSVC that
+# crate replaces CMake's Release flags with cc-rs flags *and* strips any
+# optimization flags from CFLAGS, so ggml ends up compiled with no
+# optimization at all: ~10x slower inference (measured: 43 s → 4.6 s per
+# dictation for small.en). `CL` is read by cl.exe itself, so it cannot be
+# filtered out. Command-line flags still win where a build sets its own.
+#
+# After changing this, force a rebuild: cargo clean -p whisper-rs-sys
+CL = "/O2 /DNDEBUG"

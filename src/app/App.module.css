@@ -1,0 +1,121 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  height: 100%;
+}
+
+.content {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-3);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.brandMark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.navItem:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.navItem[aria-current="page"] {
+  background: var(--surface-active);
+  color: var(--text);
+}
+.navItem svg {
+  opacity: 0.85;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding: var(--space-3) 8px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.engineStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.engineDetail {
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  padding-left: 16px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--text-faint);
+}
+.dotReady {
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.dotBusy {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.dotLive {
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--red-soft);
+  animation: pulse 1s ease-in-out infinite;
+}
+.dotOff {
+  background: var(--text-faint);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}

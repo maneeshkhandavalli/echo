@@ -1,0 +1,73 @@
+[package]
+name = "echo"
+version = "0.1.0"
+description = "Local-first, system-wide voice typing"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "echo_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+# Desktop shell
+tauri = { version = "2.13.0", features = ["tray-icon", "image-png"] }
+tauri-plugin-autostart = "2.7.0"
+tauri-plugin-global-shortcut = "2.4.1"
+tauri-plugin-log = "2.10.2"
+tauri-plugin-single-instance = "2.5.5"
+
+# Audio + speech recognition
+cpal = "0.18.2"
+rtrb = "0.4.1"
+rubato = "5.1.1"
+whisper-rs = { version = "0.16.0", features = ["openmp"] }
+
+# Persistence
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+# Model downloads (HTTPS only, verified by SHA-256)
+futures-util = "0.3.34"
+hex = "0.4.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["native-tls", "http2", "stream"] }
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["fs", "io-util", "sync", "time"] }
+
+# Misc
+log = "0.4.35"
+thiserror = "2.0.21"
+regex = "1.13.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+strip = "symbols"
+panic = "unwind"
+
+# whisper.cpp is the hot path even in debug builds; build it optimized so
+# development latency is representative.
+[profile.dev.package.whisper-rs-sys]
+opt-level = 3
