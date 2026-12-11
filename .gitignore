@@ -63,3 +63,6 @@ bench-results/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Generated knowledge graph (graphify) ------------------------------------
+graphify-out/
